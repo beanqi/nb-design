@@ -1,122 +1,114 @@
 ---
 name: nb-design
-description: Software requirements analysis, system architecture design, and module design for engineering projects. Use when Codex is asked to turn a software idea or rough requirement into numbered Markdown docs under docs, clarify requirements with the user, evaluate whether the requirement is reasonable, design simple human-readable architecture, split modules, describe data flow, thread models, state machines, performance constraints, and create independently verifiable implementation work packages.
+description: 面向工程项目的软件需求分析、系统架构设计和模块设计。当 Codex 需要把软件想法或粗略需求整理成 docs 目录下的编号 Markdown 文档，和用户澄清需求，判断需求是否合理，设计简单易懂的架构，拆分模块，并描述数据流、线程模型、状态机和性能约束时使用。
 ---
 
 # NB Design
 
-## Core Stance
+## 核心立场
 
-Use this skill to turn thinking into durable engineering documents. Optimize for clarity, simplicity, and performance. Prefer the smallest design that satisfies the current requirement; do not add abstractions, extension points, frameworks, or future-proofing unless the current problem clearly needs them.
+使用这个 skill，把想法沉淀成可长期维护的工程文档。优先追求清晰、简单和性能。选择能满足当前需求的最小设计；除非当前问题明确需要，否则不要添加抽象层、扩展点、框架或面向未来的预留设计。
 
-Write documents for humans who will implement and review the system. Make tradeoffs explicit, keep module boundaries understandable, and avoid impressive-looking design that increases code depth, data copying, or cross-thread coordination.
+文档是写给即将实现和评审系统的人看的。要把取舍讲清楚，让模块边界容易理解，避免那些看起来很厉害、但会增加调用深度、数据拷贝或跨线程协调成本的设计。
 
-## Common Workflow
+## 通用流程
 
-1. Classify the request as one of:
-   - Requirements document
-   - Overall architecture design
-   - Module design
-2. Gather local context before writing. Check existing `docs/`, related code, README files, and any requirement or design documents the user references.
-3. Think through the request before producing the document:
-   - Identify goals, users, scenarios, constraints, data, and external dependencies.
-   - Find unclear, contradictory, risky, or oversized parts.
-   - Suggest simpler or more useful feature adjustments when appropriate.
-4. Communicate with the user when confirmation matters:
-   - Ask concise questions for blocking ambiguity, product decisions, irreversible tradeoffs, or missing acceptance criteria.
-   - Keep questions grouped and limited; prefer the few questions that change the design.
-   - If details are non-blocking, continue with explicit assumptions and list open questions in the document.
-5. Create or update a numbered Markdown document under `docs/`.
-6. Do not require unit tests by default. Prefer independent runnable verification such as command-line runs, logs, API calls, demo flows, manual checks, or integration smoke checks.
+1. 先判断用户请求属于哪一类：
+   - 需求文档
+   - 整体架构设计
+   - 模块设计
+2. 写文档前先收集本地上下文。检查已有的 `docs/`、相关代码、README 文件，以及用户提到的需求或设计文档。
+3. 输出文档前先把问题想清楚：
+   - 识别目标、用户、场景、约束、数据和外部依赖。
+   - 找出不清楚、相互矛盾、有风险或范围过大的部分。
+   - 适当建议更简单或更有用的功能调整。
+4. 需要确认时，主动和用户沟通：
+   - 对阻塞性的歧义、产品决策、难以回滚的取舍或缺失的验收标准，提出简短问题。
+   - 问题要集中且数量少，优先问真正会改变设计的问题。
+   - 如果细节不阻塞，就带着明确假设继续，并在文档中列出未决问题。
+5. 在 `docs/` 下创建或更新带编号的 Markdown 文档。
+6. 默认不要要求写单元测试。优先给出可独立运行的验证方式，例如命令行运行、日志、API 调用、演示流程、人工检查或集成冒烟检查。
 
-## Document Numbering
+## 文档编号
 
-Always place generated design documents in `docs/`. Create the directory if needed.
+生成的设计文档必须放在 `docs/` 目录下。如果目录不存在，就创建它。
 
-Follow the existing repository numbering convention if one exists. Otherwise use a three-digit prefix:
+如果仓库已有编号规则，就沿用现有规则。否则使用三位数字前缀：
 
 - `001-requirements-<topic>.md`
 - `002-architecture-<topic>.md`
 - `003-module-<module-name>.md`
 
-Choose the next unused number by scanning `docs/` for existing numbered Markdown files. Use lowercase hyphenated topic names. Keep titles in the document human-readable even when filenames are compact.
+扫描 `docs/` 中已有的带编号 Markdown 文件，选择下一个未使用的编号。文件名中的主题使用小写和连字符。即使文件名紧凑，文档内标题也要保持适合人阅读。
 
-## Requirements Document
+## 需求文档
 
-Use this flow when the user describes a product idea, feature, workflow, or capability and wants requirements.
+当用户描述产品想法、功能、工作流或能力，并希望整理需求时，使用这个流程。
 
-Before writing, clarify enough to avoid designing the wrong thing. Confirm:
+写文档前，要澄清足够信息，避免设计方向错误。确认：
 
-- Core goal and success criteria
-- Primary users or callers
-- Main user journeys or system flows
-- Inputs, outputs, data retention, and external systems
-- Functional scope and explicit non-goals
-- Performance, reliability, security, compatibility, or deployment constraints
-- Acceptance and manual verification method
+- 核心目标和成功标准
+- 主要用户或调用方
+- 主要用户旅程或系统流程
+- 输入、输出、数据保留方式和外部系统
+- 功能范围和明确的非目标
+- 性能、可靠性、安全性、兼容性或部署约束
+- 验收方式和人工验证方法
 
-Evaluate whether the requirement is reasonable. Call out scope creep, missing edge cases, simpler alternatives, and feature optimizations that improve usefulness without inflating implementation complexity.
+评估需求是否合理。指出范围膨胀、缺失的边界情况、更简单的替代方案，以及那些能提升实用性但不会显著增加实现复杂度的功能优化。
 
-Do not impose a fixed document template. Follow any existing repository style; otherwise choose a compact Markdown structure that fits the problem. Make sure the document clearly records the requirement, decisions, assumptions, non-goals, open questions, and how the result can be accepted or manually verified.
+不要强行套固定模板。优先沿用仓库已有风格；如果没有现成风格，就选择适合问题的紧凑 Markdown 结构。文档必须清楚记录需求、决策、假设、非目标、未决问题，以及结果如何验收或人工验证。
 
-Mark the document as confirmed only when the user has confirmed the relevant decisions. Otherwise make draft status and assumptions visible in natural prose or lightweight metadata.
+只有当用户确认了相关决策后，才把文档标记为已确认。否则要用自然语言或轻量元数据明确标出草稿状态和假设。
 
-## Overall Architecture Design
+## 整体架构设计
 
-Use this flow when the user asks for system design, architecture, technical方案, or implementation planning across multiple modules.
+当用户要求系统设计、架构设计、技术方案，或跨多个模块的技术设计时，使用这个流程。
 
-Start from a confirmed or clearly stated requirement. If no requirement document exists, summarize the requirement and ask for missing decisions before committing to architecture that would be expensive to unwind.
+从已确认或已经清楚表述的需求开始。如果没有需求文档，先总结需求，并在承诺难以回滚的架构前询问缺失决策。
 
-Design principles:
+设计原则：
 
-- Keep architecture simple and readable.
-- Divide modules by current responsibility and data ownership, not by speculative future extensibility.
-- Keep data ownership explicit; avoid unnecessary copies.
-- Minimize cross-thread access, locks, queues, and shared mutable state.
-- Prefer direct calls and clear data flow over generic event buses or plugin layers unless the current system needs decoupling.
-- Make the thread model and state transitions obvious.
-- Treat performance as part of the design, especially hot paths, allocation/copy behavior, serialization, batching, and synchronization.
+- 保持架构简单、可读。
+- 按当前职责和数据所有权划分模块，而不是按猜测中的未来扩展性划分。
+- 明确数据所有权，避免不必要的数据拷贝。
+- 尽量减少跨线程访问、锁、队列和共享可变状态。
+- 除非当前系统确实需要解耦，否则优先使用直接调用和清晰数据流，而不是通用事件总线或插件层。
+- 让线程模型和状态转换一眼能看懂。
+- 把性能当作设计的一部分，尤其关注热路径、分配和拷贝行为、序列化、批处理和同步。
 
-Do not impose a fixed architecture document template. Follow any existing repository style; otherwise choose sections that fit the design. Ensure the document covers the core design goals, module decomposition, data ownership and flow, threading/concurrency model, state model when relevant, key interfaces, error handling, performance considerations, observability, verification, and work breakdown.
+不要强行套固定的架构文档模板。优先沿用仓库已有风格；如果没有现成风格，就选择适合设计的章节。确保文档覆盖核心设计目标、模块拆分、数据所有权和数据流、线程或并发模型、相关状态模型、关键接口、错误处理、性能考虑、可观测性和验证方式。
 
-When describing modules, include each module's responsibility, owned data, public interface, and dependencies. Avoid adding modules that only wrap one call or exist for future guesses.
+描述模块时，要包括每个模块的职责、拥有的数据、公开接口和依赖关系。避免添加只包一层调用、或只服务于未来猜测的模块。
 
-When describing data flow, make the flow step by step. Use Mermaid diagrams when they clarify the design, but keep diagrams small enough to read.
+描述数据流时，要按步骤讲清楚。Mermaid 图能让设计更清楚时可以使用，但图必须足够小，方便阅读。
 
-When describing threading and concurrency, state which thread owns which data, where handoff occurs, and how backpressure or cancellation works if relevant.
+描述线程和并发时，要说明哪个线程拥有哪些数据，在哪里交接，以及在相关场景下背压或取消如何工作。
 
-When describing state, record states, transitions, and events. Use a state table or Mermaid state diagram when useful.
+描述状态时，要记录状态、转换和事件。状态表或 Mermaid 状态图有帮助时可以使用。
 
-For work breakdown, split the implementation into chunks that fit within a 1M-context Codex session. Each chunk must be independently runnable and verifiable without relying only on unit tests. For each chunk include:
+## 模块设计
 
-- Goal
-- Files or modules likely touched
-- Implementation notes
-- Independent verification method
-- Expected observable result, such as a log line, CLI output, API response, or UI behavior
+当用户要求具体模块设计时，使用这个流程。
 
-## Module Design
+模块设计尤其要小。优先使用朴素的数据结构、较浅的调用链和直接的数据所有权。除非现有代码库已经采用并且能降低当前复杂度，否则避免 builder、factory、registry、继承或泛型抽象。
 
-Use this flow when the user asks for a concrete module design, usually derived from the architecture work breakdown.
+不要强行套固定的模块设计模板。优先沿用仓库已有风格；如果没有现成风格，就使用能讲清模块的最简单 Markdown 组织方式。根据适用情况，确保文档覆盖目的、职责和非职责、输入输出、数据结构、公开接口、内部流程、状态和生命周期、线程和性能、错误处理、日志和可观测性、必要的实现注意事项以及人工验证。
 
-Keep module design especially small. Prefer plain data structures, shallow call chains, and direct ownership. Avoid builders, factories, registries, inheritance, or generic abstractions unless the existing codebase already uses them and they reduce current complexity.
+描述数据结构时，字段要尽量少，并定义所有权。优先选择容易在日志中检查、也容易在不拷贝大 payload 的情况下传递的结构。
 
-Do not impose a fixed module design template. Follow any existing repository style; otherwise use the simplest Markdown organization that explains the module. Ensure the document captures purpose, responsibilities and non-responsibilities, inputs and outputs, data structures, public interface, internal flow, state/lifecycle, threading and performance, error handling, logging/observability, implementation steps, and manual verification when those topics apply.
+描述公开接口时，只有在签名或伪代码能减少歧义时才写出来。不要在实现真正需要之前发明大型 API。
 
-When describing data structures, keep fields minimal and define ownership. Prefer structures that are easy to inspect in logs and easy to pass without copying large payloads.
+人工验证要给出具体检查方式，例如：
 
-When describing public interfaces, include signatures or pseudocode only when they reduce ambiguity. Do not invent large APIs before the implementation needs them.
+- 运行命令并检查输出
+- 调用 API 端点并验证响应结构
+- 触发 UI 或服务流程并检查日志
+- 通过可观察事件确认状态转换
+- 对比性能敏感日志或计数器的前后变化
 
-For manual verification, provide concrete checks such as:
+## 输出行为
 
-- Run a command and inspect output
-- Call an API endpoint and verify response shape
-- Trigger a UI or service flow and inspect logs
-- Confirm state transitions through observable events
-- Compare before and after performance-sensitive logs or counters
+创建文档时，除非用户明确只想讨论，否则要实际写入 `docs/`。最终回复中要说明创建的文件路径、文档编号，以及任何未解决的问题或假设。
 
-## Output Behavior
-
-When creating a document, actually write it to `docs/` unless the user explicitly asks only for a discussion. In the final response, mention the created file path, document number, and any unresolved questions or assumptions.
-
-If the user is still in a discovery conversation, do not fake certainty. Ask the next useful question, or produce a clearly labeled draft when that is more useful than waiting.
+如果用户仍处在探索式对话中，不要假装已经确定。提出下一个有用问题；或者在比继续等待更有帮助时，产出一个清楚标记为草稿的版本。
