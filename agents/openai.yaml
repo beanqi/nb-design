@@ -1,4 +1,4 @@
 interface:
   display_name: "NB Design"
-  short_description: "软件需求和设计文档工作流"
-  default_prompt: "Use $nb-design 帮我把这个软件想法整理成简洁的需求、架构或模块设计文档。"
+  short_description: "简洁的软件设计文档工作流"
+  default_prompt: "Use $nb-design 帮我把这个软件想法整理成简单、可维护的设计文档，并写入 docs。"
